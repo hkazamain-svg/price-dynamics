@@ -18,3 +18,18 @@
 ## ドキュメント
 
 - [研究・アプリ設計ドラフト](docs/research_design.md)
+- [Phase 1 探索的分析レポート（日銀API実データ）](docs/phase1_findings.md)
+
+## 再現方法（Phase 1）
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python src/fetch_boj.py      # 日銀APIから生データを data/raw/ へ取得（git管理外）
+python src/analyze_phase1.py # 要因分解・ラグ分析・バックテストを実行
+```
+
+## データ出典・注記
+
+このプロジェクトは、日本銀行時系列統計データ検索サイトのAPI機能を使用しています。内容は日本銀行によって保証されたものではありません。
