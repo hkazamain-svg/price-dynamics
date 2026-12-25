@@ -18,18 +18,30 @@
 ## ドキュメント
 
 - [研究・アプリ設計ドラフト](docs/research_design.md)
+- [データカタログ（全収録指標・出典）](docs/data_catalog.md)
 - [Phase 1 探索的分析レポート（日銀API実データ）](docs/phase1_findings.md)
 
-## 再現方法（Phase 1）
+## 再現方法（データ取得・解析環境）
+
+すべて**認証キー不要**の公開API・公的データから再現できます。
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python src/fetch_boj.py      # 日銀APIから生データを data/raw/ へ取得（git管理外）
-python src/analyze_phase1.py # 要因分解・ラグ分析・バックテストを実行
+
+python src/fetch_boj.py                 # 日銀API（企業物価・調達品目・SPPI・FD-ID・短観・為替・M2/M3）
+python src/fetch_estat_dashboard.py     # 統計ダッシュボードAPI（毎月勤労統計・鉱工業指数・稼働率・CPI等）
+python src/fetch_worldbank_pinksheet.py # 世銀Pink Sheet（原油・LNG・石炭・非鉄・鉄鉱石・ゴム・穀物等）
+python src/fetch_fred_csv.py            # FRED公開CSV（米PPI/CPI・ドル実効・IMF商品指数・米金利・鉱工業生産）
+python src/build_dataset.py             # 全ソースを統合パネル（data/raw/unified_monthly.csv）とカタログへ出力
+
+python src/analyze_phase1.py            # Phase 1 要因分解・ラグ分析・バックテストを実行
 ```
 
 ## データ出典・注記
 
-このプロジェクトは、日本銀行時系列統計データ検索サイトのAPI機能を使用しています。内容は日本銀行によって保証されたものではありません。
+- このプロジェクトは、日本銀行時系列統計データ検索サイトのAPI機能を使用しています。内容は日本銀行によって保証されたものではありません。
+- このプロジェクトは、統計ダッシュボードのAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+- World Bank Commodity Price Data (The Pink Sheet), CC BY 4.0.
+- Federal Reserve Economic Data (FRED), Federal Reserve Bank of St. Louis.
