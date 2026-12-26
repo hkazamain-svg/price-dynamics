@@ -1,0 +1,294 @@
+{
+  "gscpi_latest": {
+    "date": "2026-11",
+    "value": 1.079,
+    "yoy_diff": 1.227
+  },
+  "gscpi_lags": [
+    {
+      "key": "el_cgpi_total",
+      "label": "電子部品・デバイス（総合）",
+      "best_lag": 1,
+      "best_r": 0.5013
+    },
+    {
+      "key": "el_cgpi_ic",
+      "label": "集積回路（IC）",
+      "best_lag": 1,
+      "best_r": 0.4754
+    },
+    {
+      "key": "el_cgpi_pcb",
+      "label": "プリント配線板（PCB）",
+      "best_lag": 6,
+      "best_r": 0.5784
+    },
+    {
+      "key": "el_cgpi_capacitor",
+      "label": "電子機器用コンデンサ",
+      "best_lag": 2,
+      "best_r": 0.3579
+    },
+    {
+      "key": "sppi_ocean_freight",
+      "label": "外航貨物輸送（SPPI）",
+      "best_lag": 2,
+      "best_r": 0.3947
+    },
+    {
+      "key": "ipi_jpy_total",
+      "label": "輸入物価（円・総平均）",
+      "best_lag": 3,
+      "best_r": 0.4586
+    }
+  ],
+  "comparison": [
+    {
+      "key": "el_cgpi_total",
+      "label": "電子部品・デバイス（総合）",
+      "l3": {
+        "full_r2": 0.885,
+        "full_resid_std": 1.12,
+        "test_mae": 2.8,
+        "test_corr": 0.555
+      },
+      "l4_plus_gscpi": {
+        "full_r2": 0.895,
+        "full_resid_std": 1.06,
+        "test_mae": 3.01,
+        "test_corr": 0.374
+      }
+    },
+    {
+      "key": "el_cgpi_ic",
+      "label": "集積回路（IC）",
+      "l3": {
+        "full_r2": 0.604,
+        "full_resid_std": 3.92,
+        "test_mae": 6.59,
+        "test_corr": 0.537
+      },
+      "l4_plus_gscpi": {
+        "full_r2": 0.645,
+        "full_resid_std": 3.71,
+        "test_mae": 19.07,
+        "test_corr": 0.366
+      }
+    },
+    {
+      "key": "el_cgpi_pcb",
+      "label": "プリント配線板（PCB）",
+      "l3": {
+        "full_r2": 0.834,
+        "full_resid_std": 1.67,
+        "test_mae": 5.17,
+        "test_corr": 0.611
+      },
+      "l4_plus_gscpi": {
+        "full_r2": 0.846,
+        "full_resid_std": 1.57,
+        "test_mae": 4.73,
+        "test_corr": 0.698
+      },
+      "l4b_plus_same_epi_fx": {
+        "full_r2": 0.849,
+        "full_resid_std": 1.56,
+        "test_mae": 4.59,
+        "test_corr": 0.694
+      },
+      "same_epi_jpy_only": {
+        "full_r2": 0.209,
+        "full_resid_std": 3.65,
+        "test_mae": 5.27,
+        "test_corr": 0.439
+      },
+      "same_epi_fx_plus_usdjpy": {
+        "full_r2": 0.378,
+        "full_resid_std": 3.24,
+        "test_mae": 3.69,
+        "test_corr": 0.523
+      },
+      "dom_vs_epi_jpy": {
+        "corr_yoy": 0.42,
+        "corr_mom": 0.071,
+        "latest_date": "2026-11",
+        "latest_dom_yoy": 15.23,
+        "latest_epi_jpy_yoy": 11.22,
+        "latest_epi_fx_yoy": 11.41
+      }
+    },
+    {
+      "key": "el_cgpi_capacitor",
+      "label": "電子機器用コンデンサ",
+      "l3": {
+        "full_r2": 0.537,
+        "full_resid_std": 4.03,
+        "test_mae": 15.53,
+        "test_corr": -0.192
+      },
+      "l4_plus_gscpi": {
+        "full_r2": 0.573,
+        "full_resid_std": 3.87,
+        "test_mae": 21.44,
+        "test_corr": 0.051
+      },
+      "l4b_plus_same_epi_fx": {
+        "full_r2": 0.825,
+        "full_resid_std": 2.48,
+        "test_mae": 10.88,
+        "test_corr": 0.232
+      },
+      "same_epi_jpy_only": {
+        "full_r2": 0.491,
+        "full_resid_std": 4.23,
+        "test_mae": 2.86,
+        "test_corr": 0.292
+      },
+      "same_epi_fx_plus_usdjpy": {
+        "full_r2": 0.671,
+        "full_resid_std": 3.4,
+        "test_mae": 2.36,
+        "test_corr": 0.588
+      },
+      "dom_vs_epi_jpy": {
+        "corr_yoy": 0.499,
+        "corr_mom": 0.61,
+        "latest_date": "2026-11",
+        "latest_dom_yoy": 6.11,
+        "latest_epi_jpy_yoy": 2.37,
+        "latest_epi_fx_yoy": 1.15
+      }
+    },
+    {
+      "key": "el_cgpi_resistor",
+      "label": "電子機器用抵抗器",
+      "l3": {
+        "full_r2": 0.62,
+        "full_resid_std": 2.22,
+        "test_mae": 8.91,
+        "test_corr": 0.351
+      },
+      "l4_plus_gscpi": {
+        "full_r2": 0.692,
+        "full_resid_std": 1.99,
+        "test_mae": 10.79,
+        "test_corr": 0.411
+      },
+      "l4b_plus_same_epi_fx": {
+        "full_r2": 0.708,
+        "full_resid_std": 1.94,
+        "test_mae": 10.71,
+        "test_corr": 0.352
+      },
+      "same_epi_jpy_only": {
+        "full_r2": 0.05,
+        "full_resid_std": 3.51,
+        "test_mae": 1.84,
+        "test_corr": -0.04
+      },
+      "same_epi_fx_plus_usdjpy": {
+        "full_r2": 0.061,
+        "full_resid_std": 3.49,
+        "test_mae": 1.88,
+        "test_corr": -0.068
+      },
+      "dom_vs_epi_jpy": {
+        "corr_yoy": 0.295,
+        "corr_mom": 0.168,
+        "latest_date": "2026-11",
+        "latest_dom_yoy": 6.02,
+        "latest_epi_jpy_yoy": 6.49,
+        "latest_epi_fx_yoy": 4.24
+      }
+    },
+    {
+      "key": "el_cgpi_crystal",
+      "label": "水晶振動子",
+      "l3": {
+        "full_r2": 0.568,
+        "full_resid_std": 3.87,
+        "test_mae": 7.21,
+        "test_corr": -0.219
+      },
+      "l4_plus_gscpi": {
+        "full_r2": 0.671,
+        "full_resid_std": 3.38,
+        "test_mae": 8.56,
+        "test_corr": -0.196
+      },
+      "l4b_plus_same_epi_fx": {
+        "full_r2": 0.685,
+        "full_resid_std": 3.31,
+        "test_mae": 7.84,
+        "test_corr": -0.249
+      },
+      "same_epi_jpy_only": {
+        "full_r2": 0.166,
+        "full_resid_std": 5.37,
+        "test_mae": 4.84,
+        "test_corr": 0.251
+      },
+      "same_epi_fx_plus_usdjpy": {
+        "full_r2": 0.194,
+        "full_resid_std": 5.28,
+        "test_mae": 4.05,
+        "test_corr": 0.213
+      },
+      "dom_vs_epi_jpy": {
+        "corr_yoy": 0.381,
+        "corr_mom": 0.033,
+        "latest_date": "2026-11",
+        "latest_dom_yoy": 1.78,
+        "latest_epi_jpy_yoy": -0.24,
+        "latest_epi_fx_yoy": -1.94
+      }
+    },
+    {
+      "key": "el_cgpi_silicon_wafer",
+      "label": "シリコンウエハ",
+      "l3": {
+        "full_r2": 0.593,
+        "full_resid_std": 4.67,
+        "test_mae": 9.11,
+        "test_corr": 0.431
+      },
+      "l4_plus_gscpi": {
+        "full_r2": 0.672,
+        "full_resid_std": 4.2,
+        "test_mae": 13.73,
+        "test_corr": 0.474
+      },
+      "l4b_plus_same_epi_fx": {
+        "full_r2": 0.83,
+        "full_resid_std": 3.02,
+        "test_mae": 8.5,
+        "test_corr": 0.598
+      },
+      "same_epi_jpy_only": {
+        "full_r2": 0.656,
+        "full_resid_std": 4.29,
+        "test_mae": 1.58,
+        "test_corr": 0.866
+      },
+      "same_epi_fx_plus_usdjpy": {
+        "full_r2": 0.744,
+        "full_resid_std": 3.7,
+        "test_mae": 1.57,
+        "test_corr": 0.887
+      },
+      "dom_vs_epi_jpy": {
+        "corr_yoy": 0.73,
+        "corr_mom": 0.405,
+        "latest_date": "2026-11",
+        "latest_dom_yoy": -6.99,
+        "latest_epi_jpy_yoy": 1.16,
+        "latest_epi_fx_yoy": -0.64
+      }
+    }
+  ],
+  "mom_limit_comparison": {
+    "n": 298,
+    "l3_r2": 0.161,
+    "l4_r2": 0.208
+  }
+}

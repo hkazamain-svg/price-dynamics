@@ -41,6 +41,8 @@ python src/analyze_phase1.py            # Phase 1 要因分解・ラグ分析・
 
 python src/fetch_electronics.py         # 電子部品特化（PR01サブ品目・短観電気機械・米半導体指標）
 python src/analyze_electronics.py       # 電子部品の3層説明力・限界テストを実行
+python src/fetch_layer4.py              # Layer 4（NY連銀GSCPI・電子部品輸出物価EPI・生産能力指数）
+python -m src.analyze_layer4            # Layer 4 残差縮小・内外価格差・過学習検証を実行
 ```
 
 ## データ出典・注記
