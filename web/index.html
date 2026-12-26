@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>price-dynamics｜製造業の物価が「なぜ・いつ」動くかがわかるアプリ</title>
+  <meta name="description" content="原油・為替・金属などの市況データから、日本の製造業の価格変動を専門用語なしで可視化・試算するWebアプリ。営業・設計・調達部門の共通認識づくりに。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark">price-dynamics</span>
+          <span class="brand-sub">中学生でもわかる・製造業の物価ナビ</span>
+        </div>
+        <div class="header-actions">
+          <span class="updated-tag" id="updated-tag">データ更新：読み込み中</span>
+          <button type="button" class="btn" id="open-dict-btn">用語ミニ辞典</button>
+        </div>
+      </div>
+      <nav class="tab-nav" role="tablist" aria-label="メインナビゲーション">
+        <button type="button" role="tab" class="tab-btn is-active" data-tab="overview">① いまの全体像</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="sectors">② 業種・品目カルテ</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="simulator">③ もし〇〇動いたら？</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="timing">④ 時間差と値段のクセ</button>
+        <button type="button" role="tab" class="tab-btn" data-tab="limits">⑤ 正直な成績表と限界</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ① Overview -->
+    <section id="view-overview" class="view is-active">
+      <div class="hero">
+        <p class="hero-kicker">30秒でわかる結論（営業・設計部門のみなさまへ）</p>
+        <h1>海外の材料が上がったあと、<br />国内の部品や製品には「遅れて」届きます。</h1>
+        <p class="hero-lead">
+          このアプリは、<strong>「なぜ値段が動いているのか」「あと何か月くらいで部品に響くのか」</strong>を、むずかしい専門用語なしで伝えるための道具です。食料品は除き、製造業の調達・見積もりに関係する7分野にしぼっています。
+        </p>
+      </div>
+
+      <div class="grid-3" id="overview-answers"></div>
+
+      <div class="ticker-strip" id="overview-tickers"></div>
+
+      <div class="card" style="margin-top:20px;">
+        <h2 class="section-title">値札の「伝言ゲーム」：材料から完成品までどう届く？</h2>
+        <p class="section-sub">材料が上がった翌日に部品が高くなるわけではありません。在庫や契約、人どうしの交渉をはさむため、段階的に遅れて届きます。</p>
+        <div class="flow-wrap">
+          <svg class="flow-svg" viewBox="0 0 920 185" role="img" aria-label="原材料から完成車までの値上げの伝言ゲーム図">
+            <rect x="20" y="34" width="175" height="92" rx="14" fill="#fff7ed" stroke="#fed7aa" stroke-width="1.5"/>
+            <text x="107" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#c2410c">① 海外の材料・為替</text>
+            <text x="107" y="88" text-anchor="middle" font-size="12" fill="#57534e">原油・銅・鉄鉱石・円安</text>
+            <text x="107" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917" id="flow-ipi-val">輸入物価 —</text>
+
+            <path d="M201 80 H249" stroke="#a8a29e" stroke-width="2.5"/>
+            <polygon points="249,74 261,80 249,86" fill="#a8a29e"/>
+            <text x="230" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">0〜3か月</text>
+
+            <rect x="266" y="34" width="175" height="92" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+            <text x="353" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">② 素材・鋼板</text>
+            <text x="353" y="88" text-anchor="middle" font-size="12" fill="#57534e">非鉄・化学・プラ・鋼板</text>
+            <text x="353" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">いま +7〜+22%</text>
+
+            <path d="M447 80 H495" stroke="#a8a29e" stroke-width="2.5"/>
+            <polygon points="495,74 507,80 495,86" fill="#a8a29e"/>
+            <text x="476" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">約6か月</text>
+
+            <rect x="512" y="34" width="175" height="92" rx="14" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+            <text x="599" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">③ 部品・加工品</text>
+            <text x="599" y="88" text-anchor="middle" font-size="12" fill="#57534e">金属・電子・自動車部品</text>
+            <text x="599" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">いま +4〜+7%</text>
+
+            <path d="M693 80 H737" stroke="#a8a29e" stroke-width="2.5"/>
+            <polygon points="737,74 749,80 737,86" fill="#a8a29e"/>
+            <text x="720" y="66" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">約12か月</text>
+
+            <rect x="754" y="34" width="146" height="92" rx="14" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1.5"/>
+            <text x="827" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1917">④ 完成品</text>
+            <text x="827" y="88" text-anchor="middle" font-size="12" fill="#57534e">乗用車・機械など</text>
+            <text x="827" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">いま +1.5〜+4%</text>
+
+            <text x="460" y="160" text-anchor="middle" font-size="12.5" fill="#57534e">
+              💡 営業・設計のチェックポイント：川上の材料が落ち着いて見えても、川下の部品には「半年〜1年前の値上がり」が今やっと届いています。
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="memo-box" style="margin-top:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 class="section-title" style="margin:0;">会議でそのまま使える「いまの3行メモ」</h2>
+          <button type="button" class="btn btn-primary" id="copy-overview-btn">この3行をコピー</button>
+        </div>
+        <ul class="memo-list" id="overview-memo"></ul>
+      </div>
+    </section>
+
+    <!-- ② Sectors -->
+    <section id="view-sectors" class="view">
+      <div class="hero">
+        <p class="hero-kicker">業種・品目ごとの「1枚カルテ」</p>
+        <h1>気になる分野を選ぶと、値上がりの理由と予測のクセが1画面で見えます。</h1>
+        <p class="hero-lead">各分野とも「たった4つのシンプルな手がかり」だけで過去の答え合わせをしています。社内の説明や見積もり相談にそのままお使いください。</p>
+      </div>
+
+      <div class="sector-picker" id="sector-picker" role="group" aria-label="業種を選ぶ"></div>
+      <div id="sector-detail"></div>
+    </section>
+
+    <!-- ③ Simulator -->
+    <section id="view-simulator" class="view">
+      <div class="hero">
+        <p class="hero-kicker">ざっくり試算シミュレーター</p>
+        <h1>「もし円安が10円進んだら？」をその場で動かして確認できます。</h1>
+        <p class="hero-lead">過去の平均的な反応をもとにした「めやす」の試算です。交渉しだいで時期がずれたり幅が変わったりしますが、議論のスタート地点に便利です。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="section-title">前提を動かしてみる</h2>
+          <p class="section-sub">ボタンでよくある場面を選ぶか、スライダーを左右に動かしてください。</p>
+          <div class="preset-row">
+            <button type="button" class="btn" data-preset="yen_weak">円安 +10円</button>
+            <button type="button" class="btn" data-preset="oil_up">原油 +20%</button>
+            <button type="button" class="btn" data-preset="metal_up">銅・鉄 +20%</button>
+            <button type="button" class="btn" data-preset="relief">円高−10円＋原油−15%</button>
+            <button type="button" class="btn" data-preset="reset">リセット</button>
+          </div>
+          <div id="sim-sliders"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2 class="section-title" style="margin:0;">どれくらい響く？（前年比のめやす変化）</h2>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-primary" data-horizon="6">半年後</button>
+              <button type="button" class="btn" data-horizon="12">1年後</button>
+            </div>
+          </div>
+          <p class="section-sub">中央の線（0%）より右なら値上がり圧力、左なら値下がり圧力です。</p>
+          <div id="sim-results"></div>
+          <p id="sim-summary" style="font-size:13px;color:var(--ink-2);background:var(--surface-soft);padding:12px 14px;border-radius:var(--radius-sm);margin:14px 0 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ Timing & Habits -->
+    <section id="view-timing" class="view">
+      <div class="hero">
+        <p class="hero-kicker">人間のかけ引き・契約のクセ</p>
+        <h1>「材料が下がったのに、なんで部品はまだ高いの？」への答え</h1>
+        <p class="hero-lead">メーカーと商社、部品会社と完成車メーカーのあいだには「在庫」と「契約の更新月」があります。そのクセを公的データから見える化しました。</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">① 届くまでの「おくれ時間」（時間差ランキング）</h2>
+        <p class="section-sub">バーが長いほど、川上の変化が川下の値札に届くまでに時間がかかります。</p>
+        <div id="lag-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">② 値札が変わるカレンダー（2010〜2026年の実績）</h2>
+        <p class="section-sub">色が濃い月ほど、実際に値札が動いた回数が多い月です。鋼板は<strong>1・4・7・10月</strong>にまとめて変わるクセが一目でわかります。</p>
+        <div class="table-wrap">
+          <table id="calendar-table"></table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">③ 値上げのしんどさ（2026年12月・日銀短観）</h2>
+        <p class="section-sub">「売値が上がった会社 − 仕入れが上がった会社」の差です。0に近いほど転嫁できており、<strong>バーが長い（数値のマイナスが大きい）ほど</strong>コストを我慢しています。</p>
+        <div id="ladder-list"></div>
+      </div>
+    </section>
+
+    <!-- ⑤ Limits & Honest Scorecard -->
+    <section id="view-limits" class="view">
+      <div class="hero">
+        <p class="hero-kicker">うそをつかない成績表</p>
+        <h1>どこまで当てられて、どこは「わからない」と割り切るべきか</h1>
+        <p class="hero-lead">公的データだけで全部を当てることはできません。逆に<strong>「ここは追える／ここは個別交渉しだい」</strong>をはっきりさせることで、会議での納得感が高まります。</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">昔と今で「値上がりの届きやすさ」が変わっている</h2>
+        <p class="section-sub">同じ輸入コスト高が起きても、デフレのころより今（2020年〜）の方が国内の値札にしっかり届くようになっています。</p>
+        <div class="grid-3" id="regime-cards"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">なぜ「たった4つの指標」にしぼったの？</h2>
+        <p class="section-sub">
+          テスト勉強で過去問を丸暗記しすぎると、本番の新しい問題が解けなくなることがあります（これを「過学習」といいます）。実際に10個以上の指標を詰め込むより、<strong>4つにしぼった方が本番（2021年〜）でより当たった分野</strong>がいくつもありました。
+        </p>
+        <div id="four-vs-many" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">正直に言うと「公的データだけでは難しい」品目</h2>
+        <p class="section-sub">以下の品目は、1社ごとの個別仕様・モデル切替・長期枠の影響が大きく、相場データだけで予測しようとすると外れやすい分野です。</p>
+        <div id="limit-list" class="grid-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><strong>出典・ご注意</strong></div>
+      <div>・日本銀行「時系列統計データ検索サイト」API（企業物価指数・輸入物価指数・輸出物価指数・短観・為替）を利用しています。内容は日本銀行によって保証されたものではありません。</div>
+      <div>・総務省「統計ダッシュボード」API、World Bank Commodity Price Data (The Pink Sheet, CC BY 4.0)、FRED (Federal Reserve Bank of St. Louis)、NY連銀 GSCPI を組み合わせています。</div>
+      <div>・本アプリの試算や解説は過去データに基づく研究・社内共有向けのめやすであり、特定の売買や価格を保証するものではありません。</div>
+    </div>
+  </footer>
+
+  <!-- Plain-language Dictionary Drawer -->
+  <div class="drawer-backdrop" id="dict-backdrop" role="dialog" aria-modal="true" aria-labelledby="dict-title">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="dict-title" style="margin:0;font-size:17px;font-weight:800;">中学生でもわかる用語ミニ辞典</h2>
+        <button type="button" class="btn" id="close-dict-btn">とじる</button>
+      </div>
+      <div id="dict-list"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
