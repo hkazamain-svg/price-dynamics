@@ -22,6 +22,7 @@
 - [Phase 1 探索的分析レポート（日銀API実データ）](docs/phase1_findings.md)
 - [複合品目の価格捕捉力と限界テスト：電子部品・デバイス](docs/electronics_limit_study.md)
 - [製造業7業種・横展開ベンチマーク（食料品除く）](docs/manufacturing_benchmark.md)
+- [鉄鋼・輸送用機器サブ品目の深掘り分析（電炉/高炉・18か月波及時計・規模別交渉力）](docs/steel_transport_deepdive.md)
 
 ## 再現方法（データ取得・解析環境）
 
@@ -47,6 +48,9 @@ python -m src.analyze_layer4            # Layer 4 残差縮小・内外価格差
 
 python src/fetch_sectors.py             # 製造業各業種（化学・金属・輸送機器）のEPI・短観DI取得
 python -m src.analyze_sectors           # 製造業7業種ベンチマーク（少数4指標ロジックの横展開検証）
+
+python src/fetch_steel_transport.py     # 鉄鋼・輸送用機器サブ品目・規模別短観・FRED鉄鋼/自動車PPI取得
+python -m src.analyze_steel_transport   # 25サブ品目のラグ・改定カレンダー・交渉力・内外価格差を解析
 ```
 
 ## データ出典・注記
