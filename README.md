@@ -20,6 +20,7 @@
 - [研究・アプリ設計ドラフト](docs/research_design.md)
 - [データカタログ（全収録指標・出典）](docs/data_catalog.md)
 - [Phase 1 探索的分析レポート（日銀API実データ）](docs/phase1_findings.md)
+- [複合品目の価格捕捉力と限界テスト：電子部品・デバイス](docs/electronics_limit_study.md)
 
 ## 再現方法（データ取得・解析環境）
 
@@ -37,6 +38,9 @@ python src/fetch_fred_csv.py            # FRED公開CSV（米PPI/CPI・ドル実
 python src/build_dataset.py             # 全ソースを統合パネル（data/raw/unified_monthly.csv）とカタログへ出力
 
 python src/analyze_phase1.py            # Phase 1 要因分解・ラグ分析・バックテストを実行
+
+python src/fetch_electronics.py         # 電子部品特化（PR01サブ品目・短観電気機械・米半導体指標）
+python src/analyze_electronics.py       # 電子部品の3層説明力・限界テストを実行
 ```
 
 ## データ出典・注記
