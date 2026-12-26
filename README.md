@@ -21,6 +21,7 @@
 - [データカタログ（全収録指標・出典）](docs/data_catalog.md)
 - [Phase 1 探索的分析レポート（日銀API実データ）](docs/phase1_findings.md)
 - [複合品目の価格捕捉力と限界テスト：電子部品・デバイス](docs/electronics_limit_study.md)
+- [製造業7業種・横展開ベンチマーク（食料品除く）](docs/manufacturing_benchmark.md)
 
 ## 再現方法（データ取得・解析環境）
 
@@ -43,6 +44,9 @@ python src/fetch_electronics.py         # 電子部品特化（PR01サブ品目�
 python src/analyze_electronics.py       # 電子部品の3層説明力・限界テストを実行
 python src/fetch_layer4.py              # Layer 4（NY連銀GSCPI・電子部品輸出物価EPI・生産能力指数）
 python -m src.analyze_layer4            # Layer 4 残差縮小・内外価格差・過学習検証を実行
+
+python src/fetch_sectors.py             # 製造業各業種（化学・金属・輸送機器）のEPI・短観DI取得
+python -m src.analyze_sectors           # 製造業7業種ベンチマーク（少数4指標ロジックの横展開検証）
 ```
 
 ## データ出典・注記
